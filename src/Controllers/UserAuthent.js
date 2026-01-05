@@ -27,11 +27,12 @@ const register = async (req, res) => {
     );
 
     res.cookie("token", token, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      maxAge: 60 * 60 * 1000,
-    });
+  httpOnly: true,
+  secure: true,        // REQUIRED on HTTPS
+  sameSite: "none",    // 🔥 REQUIRED for Netlify + Render
+  maxAge: 60 * 60 * 1000,
+});
+
 
     res.status(201).json({ message: "User Registered Successfully" });
   } catch (err) {
@@ -58,11 +59,12 @@ const login = async (req, res) => {
     );
 
     res.cookie("token", token, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      maxAge: 60 * 60 * 1000,
-    });
+  httpOnly: true,
+  secure: true,        // REQUIRED on HTTPS
+  sameSite: "none",    // 🔥 REQUIRED for Netlify + Render
+  maxAge: 60 * 60 * 1000,
+});
+
 
     res.status(200).json({ message: "Logged In Successfully" });
   } catch (err) {
