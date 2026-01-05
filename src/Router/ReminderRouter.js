@@ -1,13 +1,13 @@
 const express = require("express");
 const router = express.Router();
 
-const Authentication = require("../MiddelWare/Authentication");
+const Authentication = require("../middleware/Authentication");
 const {
   addReminder,
   getReminders,
   updateReminder,
   deleteReminder,
-} = require("../Controllers/reminderController");
+} = require("../controllers/reminderController");
 
 router.post("/add", Authentication, addReminder);
 router.get("/", Authentication, getReminders);

@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
+// ✅ CORRECT
 const {
   register,
   login,
@@ -9,7 +10,7 @@ const {
   getProfile,
 } = require("../controllers/UserAuthent");
 
-const Authentication = require("../MiddelWare/Authentication");
+const Authentication = require("../middleware/Authentication");
 
 // Public routes
 router.post("/register", register);
